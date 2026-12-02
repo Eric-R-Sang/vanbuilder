@@ -1,15 +1,6 @@
+const buildsBtn = document.querySelector("#buildsBtn");
 
-const pageButton = document.querySelector("button");
-let firstItem = document.querySelector("li:first-child");
 
-function onClick() {
-    if (firstItem.textContent !== "Code") {
-        firstItem.textContent = "Code";
-    } else {
-        firstItem.textContent = "Eat";
-    }
-}
-
-pageButton.addEventListener("click", () => {
-    onClick();
+buildsBtn.addEventListener("click", () => {
+    console.log("button clicked");
 });
