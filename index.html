@@ -1,8 +1,4 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
 <html>
 
 <head>
@@ -29,7 +25,35 @@
         </div>
         <button id="buildsBtn">Builds</button>
     </header>
-
+    <main>
+        <div id="view">
+            3D View
+        </div>
+        <aside class="panel">
+            <nav class="tabs">
+                <button class="active" data-tab="weight">Weight</button>
+                <button data-tab="add-parts">Add parts</button>
+                <button data-tab="van-walls">Van & walls</button>
+                <button data-tab="part-details">Part details</button>
+            </nav>
+            <section class="active" id="tab-weight">
+                <h1>Weight</h1>
+                Placeholder
+            </section>
+            <section hidden id="tab-add-parts">
+                <h1>Add Parts</h1>
+                Placeholder
+            </section>
+            <section hidden id="tab-van-walls">
+                <h1>Van & Walls</h1>
+                Placeholder
+            </section>
+            <section hidden id="tab-part-details">
+                <h1>Part Details</h1>
+                Placeholder
+            </section>
+        </aside>
+    </main>
     <script src="app.js" async defer></script>
 </body>
 

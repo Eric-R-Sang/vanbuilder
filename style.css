@@ -1,16 +1,29 @@
+/* Colors: define once here, use var(--name) everywhere else */
+:root {
+  --bg: #e8ecef; /* page */
+  --panel: #f7f9fa; /* header and panel */
+  --raise: #ffffff; /* buttons, cards */
+  --ink: #162029; /* main text */
+  --muted: #56636d; /* secondary text */
+  --line: #d2d9de; /* borders */
+  --accent: #1f56c4; /* active tab, main buttons */
+  --accent-soft: #e1eafb; /* light tint behind active things */
+  --view: #dfe5ea; /* 3D view background */
+}
+
 header {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 8px 16px;
-  border-bottom: 1px solid #ddd;
-  background-color: #182026;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--panel);
 }
 
 #buildName {
   font-weight: bold;
   font-size: 1rem;
-  color: white;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -18,7 +31,7 @@ header {
 
 #vanName {
   font-size: 0.75rem;
-  color: grey;
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -33,5 +46,71 @@ header {
 
 #appName {
   font-weight: bold;
-  color: white;
+  color: var(--accent);
+}
+
+#buildsBtn {
+  background: var(--raise);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 45% 1fr;
+}
+
+#view {
+  background-color: var(--view);
+}
+
+.panel {
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--panel);
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 400px 1fr;
+    grid-template-rows: 1fr;
+  }
+  .panel {
+    order: -1;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tabs button {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.tabs button.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--accent);
 }
